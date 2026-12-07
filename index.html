@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Shin Store — Nova Home (prévia)</title>
+<link rel="icon" href="assets/logo-shin.png">
+<script>if (window.innerWidth < 768) location.replace('mobile.html' + location.hash);</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Shippori+Mincho:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
+<style>
+html,body{margin:0;background:#EAE3D8}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+.t{transition:background-color .45s,color .45s,border-color .45s,padding .45s,transform .55s cubic-bezier(.2,.7,.2,1),opacity .45s}
+.zoom img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}.zoom:hover img{transform:scale(1.045)}
+.ar{display:inline-block;transition:transform .35s cubic-bezier(.2,.7,.2,1)}a:hover .ar,button:hover .ar{transform:translateX(6px)}
+.ul{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s cubic-bezier(.2,.7,.2,1)}.ul:hover,.ul[aria-expanded=true]{background-size:100% 1px}
+.bp{transition:background-color .3s,transform .2s}.bp:hover{background-color:#000000!important}.bp:active,.bo:active{transform:scale(.98)}
+.bo{transition:background-color .3s,color .3s,transform .2s}.bo:hover{background-color:#24201B!important;color:#FAF8F4!important;border-color:#24201B!important}
+.lk{transition:color .3s}.lk:hover{color:#24201B}
+.hb{transition:background-color .3s,transform .2s}.hb:hover{background-color:#EAE3D8!important}.ho{transition:background-color .3s,color .3s}.ho:hover{background-color:#FAF8F4!important;color:#24201B!important}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes bump{50%{transform:scale(1.35)}}
+@keyframes tick{0%,28%{transform:translateY(0)}33%,61%{transform:translateY(-32px)}66%,94%{transform:translateY(-64px)}100%{transform:translateY(0)}}
+.in{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}.d2{animation-delay:.15s}.d3{animation-delay:.3s}.d4{animation-delay:.45s}.kb{animation:kb 2.8s cubic-bezier(.2,.7,.2,1) both}.bump{animation:bump .45s}
+@supports (animation-timeline: view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:1px solid #24201B;outline-offset:4px}
+.hero{height:100vh;height:100svh;min-height:560px}
+.fu-img{height:min(50vw,calc(100vh - 200px));height:min(50vw,calc(100svh - 200px));min-height:420px;aspect-ratio:1/1;max-width:100%}@media (max-width: 960px){.fu-img{width:100%;height:auto;min-height:0}}
+.only-m{display:none!important}@media (max-width: 960px){.only-m{display:flex!important}.only-d{display:none!important}.vlabel{display:none!important}}
+.gr{transition:box-shadow .3s}.gr:hover{box-shadow:inset 0 -2px 0 #24201B}
+.skip{position:absolute;left:16px;top:-80px;z-index:100;background:#24201B;color:#FAF8F4;padding:12px 18px;font-size:12px;letter-spacing:.16em;transition:top .3s}.skip:focus{top:12px}
+.qb{width:32px;height:32px;border:1px solid #D6CCBC;background:transparent;cursor:pointer;transition:background-color .2s,border-color .2s}.qb:hover{border-color:#24201B;background-color:#F3EEE6}
+@keyframes toast{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}.shake{animation:shake .3s 2}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<div id="app" v-cloak>
+
+<div style="background: #FAF8F4; color: #24201B; font-family: 'Zen Kaku Gothic New', system-ui, sans-serif; font-size: 15px; line-height: 1.6">
+<a class="skip" href="#conteudo">PULAR PARA O CONTEÚDO</a>
+<!-- HEADER -->
+<header :style="`position: fixed; top: 0; left: 0; right: 0; z-index: 50; transform: ${hdrY}; transition: transform .5s cubic-bezier(.2,.7,.2,1)`" @mouseenter="enterHeader" @mouseleave="leaveHeader">
+<div style="background: #EFE9DF; color: #5F574C; height: 32px; overflow: hidden; font-size: 11px; letter-spacing: 0.2em; text-align: center">
+<div style="animation: tick 12s infinite">
+<div style="height: 32px; line-height: 32px">ENVIO NO MESMO DIA PARA PEDIDOS ATÉ 14H</div>
+<div style="height: 32px; line-height: 32px">RETIRADA GRATUITA NA JAPAN HOUSE SÃO PAULO</div>
+<div style="height: 32px; line-height: 32px">ATÉ 5X SEM JUROS · PAGAMENTO 100% SEGURO</div>
+</div>
+</div>
+<div :style="`position: relative; background-color: ${hdrBg}; color: ${hdrFg}; border-bottom: 1px solid ${hdrLine}`" class="t">
+<span :style="`position: absolute; left: 0; bottom: -1px; height: 1px; width: ${progress}; background: ${hdrFg}; opacity: .7`" aria-hidden="true"></span>
+<div :style="`max-width: 1360px; margin: 0 auto; padding: ${hdrPad} clamp(24px, 6vw, 96px); display: flex; align-items: center; justify-content: space-between; gap: 20px`" class="t">
+<button @click="openMobile" aria-label="Abrir menu" class="only-m" style="width: 44px; height: 44px; border: 0; background: none; cursor: pointer; align-items: center; justify-content: center"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-width="1.2" viewbox="0 0 24 24" width="22"><path d="M3 7h18M3 12h18M3 17h12"></path></svg></button>
+<a aria-label="Shin — página inicial" href="#topo" style="display: flex; align-items: center"><img :style="`height: ${logoH}; width: auto; display: block; filter: ${logoFilter}; transition: filter .45s, height .45s`" alt="Shin" class="t" src="assets/logo-shin.png"/></a>
+<nav aria-label="Categorias" class="only-d" style="display: flex; gap: 34px">
+<button :aria-expanded="n.expanded" @click="n.toggle" @mouseenter="n.hover" aria-haspopup="true" class="ul" style="border: 0; background-color: transparent; padding: 10px 0 5px; cursor: pointer; letter-spacing: 0.18em; font-size: 12px" v-for="n in navs">{{n.label}}</button>
+<a @mouseenter="closeMenu" class="ul" href="#loja" style="padding: 10px 0 5px; font-size: 12px; letter-spacing: 0.18em">A LOJA</a>
+</nav>
+<div style="display: flex; gap: 2px">
+<button :aria-expanded="searchOpen" @click="toggleSearch" aria-label="Buscar" style="width: 44px; height: 44px; border: 0; background: none; cursor: pointer"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-width="1.2" viewbox="0 0 24 24" width="19"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+<button aria-label="Minha conta" class="only-d" style="width: 44px; height: 44px; border: 0; background: none; cursor: pointer; align-items: center; justify-content: center"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-width="1.2" viewbox="0 0 24 24" width="19"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></button>
+<button :aria-label="cartLabel" @click="openCart" style="position: relative; width: 44px; height: 44px; border: 0; background: none; cursor: pointer"><svg aria-hidden="true" fill="none" height="19" stroke="currentColor" stroke-width="1.2" viewbox="0 0 24 24" width="19"><path d="M5 8h14l-1 13H6L5 8z"></path><path d="M9 8V6a3 3 0 016 0v2"></path></svg>
+<span :class="bumpCls" style="position: absolute; top: 7px; right: 5px; min-width: 16px; height: 16px; background: #24201B; color: #FAF8F4; font-size: 10px; line-height: 16px; text-align: center" v-if="cartCount">{{cartCount}}</span>
+</button>
+</div>
+</div>
+</div>
+<div style="display: contents" v-for="n in navs">
+<div class="in" style="animation-duration: .5s; background: #FAF8F4; border-bottom: 1px solid #E6DFD3; box-shadow: 0 24px 48px rgba(36,32,27,.06)" v-if="n.active">
+<div style="max-width: 1360px; margin: 0 auto; padding: 40px clamp(24px, 6vw, 96px) 48px; display: flex; gap: 64px">
+<div style="flex: 0 0 180px">
+<div style="font-family: 'Shippori Mincho', serif; font-size: 40px; line-height: 1; margin-bottom: 14px">{{n.kanji}}</div>
+<div style="font-family: 'Cormorant Garamond', serif; font-size: 26px; letter-spacing: 0.08em">{{n.title}}</div>
+<a class="ul" href="#" style="display: inline-block; margin-top: 18px; padding-bottom: 3px; font-size: 11px; letter-spacing: 0.2em">VER TUDO <span class="ar">→</span></a>
+</div>
+<ul style="flex: 1; list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 48px">
+<li style="break-inside: avoid; padding: 10px 0; border-bottom: 1px solid #EDE7DD" v-for="s in n.subs"><a class="lk" href="#" style="display: flex; justify-content: space-between; font-size: 15px; color: #4A433A"><span>{{s.l}}</span><span style="font-size: 12px; color: #6B6358">{{s.d}}</span></a></li>
+</ul>
+<a :style="`flex: 0 0 auto; height: 280px; aspect-ratio: ${n.ratio}; position: relative; overflow: hidden; background: #EAE3D8; display: block`" class="zoom" href="#">
+<img :src="n.img" :style="`position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: ${n.pos}`" alt="" v-if="n.img"/>
+<span style="position: absolute; left: 0; bottom: 0; background: #FAF8F4; padding: 10px 16px; font-size: 11px; letter-spacing: 0.2em">{{n.feature}} <span class="ar">→</span></span>
+</a>
+</div>
+</div>
+</div>
+<div class="in" style="animation-duration: .45s; background: #FAF8F4; border-bottom: 1px solid #E6DFD3; box-shadow: 0 24px 48px rgba(36,32,27,.06)" v-if="searchOpen">
+<div style="max-width: 860px; margin: 0 auto; padding: 36px 40px 40px">
+<label for="busca" style="font-size: 11px; letter-spacing: 0.24em; color: #6B6358">O QUE VOCÊ PROCURA?</label>
+<input id="busca" placeholder="Sake, furoshiki, cerâmica…" style="display: block; width: 100%; box-sizing: border-box; margin: 10px 0 20px; border: 0; border-bottom: 1px solid #24201B; background: transparent; padding: 10px 0; font-family: 'Cormorant Garamond', serif; font-size: 34px; color: #24201B" type="search"/>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><span style="font-size: 12px; color: #6B6358; margin-right: 6px">Mais buscados:</span>
+<a class="bo" href="#" style="border: 1px solid #D9D0C2; padding: 8px 16px; font-size: 13px">Dassai 23</a><a class="bo" href="#" style="border: 1px solid #D9D0C2; padding: 8px 16px; font-size: 13px">Whisky Hibiki</a><a class="bo" href="#" style="border: 1px solid #D9D0C2; padding: 8px 16px; font-size: 13px">Furoshiki médio</a><a class="bo" href="#" style="border: 1px solid #D9D0C2; padding: 8px 16px; font-size: 13px">Tinta Iroshizuku</a>
+</div>
+</div>
+</div>
+</header>
+<!-- HERO -->
+<section class="hero" id="topo" style="position: relative; background: #D9D4CC; color: #FAF8F4; overflow: hidden; display: flex">
+<video @vue:mounted="videoRef($el)" aria-hidden="true" autoplay="" class="kb" loop="" muted="" playsinline="" poster="assets/poster.jpg" preload="auto" src="assets/hero.mp4" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(28,24,20,.62) 0%, rgba(28,24,20,.38) 45%, rgba(28,24,20,.12) 80%)"></div>
+<div style="position: absolute; inset: 0 0 auto 0; height: 200px; background: linear-gradient(rgba(28,24,20,.35), transparent)"></div>
+<div style="position: relative; max-width: 1360px; width: 100%; margin: 0 auto; padding: clamp(120px, 17vh, 160px) clamp(24px, 6vw, 96px) clamp(72px, 12vh, 112px); box-sizing: border-box; display: flex">
+<div style="max-width: 620px; display: flex; flex-direction: column; justify-content: space-between">
+<div class="in" style="display: flex; align-items: center; gap: 16px; font-size: 11px; letter-spacing: 0.3em; color: #EFE9DF; margin-bottom: 32px"><span>CURADORIA JAPONESA DESDE 2017</span><span style="width: 56px; height: 1px; background: #EFE9DF"></span></div>
+<h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0">Shin Store, produtos japoneses na Japan House São Paulo</h1>
+<div>
+<p class="in d3" style="font-size: 17px; line-height: 1.8; color: #F3EEE6; max-width: 430px; margin: 0 0 44px">Sakês, cerâmicas, furoshikis e objetos de ofício, trazidos de diferentes regiões do Japão para a Japan House São Paulo.</p>
+<div class="in d4" style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="hb" href="#colecoes" style="background-color: #FAF8F4; color: #24201B; padding: 17px 34px; font-size: 12px; letter-spacing: 0.2em">EXPLORAR A COLEÇÃO <span class="ar">→</span></a>
+<a class="ho" href="#filosofia" style="border: 1px solid #FAF8F4; padding: 16px 34px; font-size: 12px; letter-spacing: 0.2em">NOSSA HISTÓRIA</a>
+</div>
+</div>
+</div>
+</div>
+<a aria-label="Rolar para as coleções" href="#colecoes" style="position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 10px; letter-spacing: 0.3em; color: #EFE9DF">ROLE<span style="width: 1px; height: 40px; background: #EFE9DF; animation: rise 1.6s ease-in-out infinite alternate"></span></a>
+</section>
+<div id="conteudo"></div>
+<!-- BENEFÍCIOS -->
+<section style="background: #FAF8F4; border-bottom: 1px solid #E6DFD3">
+<div style="max-width: 1360px; margin: 0 auto; padding: 24px clamp(24px, 6vw, 96px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
+<div style="display: flex; align-items: center; gap: 14px"><svg aria-hidden="true" fill="none" height="24" stroke="#4A433A" stroke-width="1.1" viewbox="0 0 24 24" width="24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"></path><circle cx="7" cy="17.5" r="1.5"></circle><circle cx="17" cy="17.5" r="1.5"></circle></svg><div><div style="font-size: 11px; letter-spacing: 0.2em">ENVIO NO MESMO DIA</div><div style="font-size: 13px; color: #6B6358">Pedidos até as 14h</div></div></div>
+<div style="display: flex; align-items: center; gap: 14px"><svg aria-hidden="true" fill="none" height="24" stroke="#4A433A" stroke-width="1.1" viewbox="0 0 24 24" width="24"><path d="M3 10l9-6 9 6M5 10v10h14V10M10 20v-5h4v5"></path></svg><div><div style="font-size: 11px; letter-spacing: 0.2em">RETIRADA GRATUITA</div><div style="font-size: 13px; color: #6B6358">Na Japan House São Paulo</div></div></div>
+<div style="display: flex; align-items: center; gap: 14px"><svg aria-hidden="true" fill="none" height="24" stroke="#4A433A" stroke-width="1.1" viewbox="0 0 24 24" width="24"><rect height="13" width="18" x="3" y="6"></rect><path d="M3 10h18M7 15h4"></path></svg><div><div style="font-size: 11px; letter-spacing: 0.2em">ATÉ 5X SEM JUROS</div><div style="font-size: 13px; color: #6B6358">Pagamento 100% seguro</div></div></div>
+<div style="display: flex; align-items: center; gap: 14px"><svg aria-hidden="true" fill="none" height="24" stroke="#4A433A" stroke-width="1.1" viewbox="0 0 24 24" width="24"><path d="M4 12a8 8 0 0114-5l2 2M20 12a8 8 0 01-14 5l-2-2M20 5v4h-4M4 19v-4h4"></path></svg><div><div style="font-size: 11px; letter-spacing: 0.2em">TROCAS SIMPLES</div><div style="font-size: 13px; color: #6B6358">Sem burocracia</div></div></div>
+</div>
+</section>
+<!-- FILOSOFIA -->
+<section id="filosofia" style="display: flex; flex-wrap: wrap; background: #FAF8F4">
+<div class="zoom" style="flex: 1 1 560px; min-height: 560px; position: relative; overflow: hidden; background: #E9E2D6; display: flex; align-items: flex-end; padding: 28px; box-sizing: border-box"><img alt="Panela donabe de cerâmica e tigela de arroz sobre mesa ao ar livre" src="assets/philo-donabe.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%"/></div>
+<div class="rv" style="flex: 1 1 480px; position: relative; padding: clamp(56px, 6vw, 88px) clamp(40px, 6vw, 80px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center">
+<span class="vlabel" style="position: absolute; right: 36px; top: 104px; writing-mode: vertical-rl; font-size: 11px; letter-spacing: 0.3em; color: #6B6358">哲学 · FILOSOFIA</span>
+<div style="display: flex; align-items: center; gap: 16px; font-size: 11px; letter-spacing: 0.3em; color: #6B6358; margin-bottom: 20px"><span>NOSSA FILOSOFIA</span><span style="width: 56px; height: 1px; background: #B9AE9E"></span></div>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(36px, 3.6vw, 54px); line-height: 1.08; letter-spacing: 0.02em; margin: 0 0 20px">SHIN SIGNIFICA<br/>VERDADE.</h2>
+<p style="color: #5F574C; font-size: 16px; line-height: 1.85; max-width: 440px; margin: 0 0 16px">Escolhemos apenas o que é verdadeiramente japonês: peças com tradição, história e o cuidado de quem as faz.</p>
+<p style="color: #5F574C; font-size: 16px; line-height: 1.85; max-width: 440px; margin: 0 0 32px">Uma ponte entre o Brasil e as regiões do Japão, para ser descoberta pelos cinco sentidos.</p>
+<a class="bo" href="#" style="align-self: flex-start; border: 1px solid #24201B; padding: 15px 30px; font-size: 12px; letter-spacing: 0.2em">CONHEÇA A SHIN <span class="ar">→</span></a>
+</div>
+</section>
+<!-- COLEÇÕES -->
+<section id="colecoes" style="position: relative; background: #F3EEE6; padding: clamp(56px, 6vw, 88px) 0">
+<div style="max-width: 1360px; margin: 0 auto; padding: 0 clamp(24px, 6vw, 96px)">
+<h2 class="rv" style="font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 34px; letter-spacing: 0.16em; text-align: center; margin: 0 0 40px">EXPLORE AS COLEÇÕES</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<a class="zoom rv" href="#" style="flex: 1 1 190px; min-width: 0; display: flex; flex-direction: column" v-for="c in cats">
+<div :style="`aspect-ratio: 4 / 5; background: ${c.tone}; position: relative; overflow: hidden; margin-bottom: 20px`">
+<img :src="c.img" :style="`position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: ${c.pos}`" alt="" v-if="c.img"/>
+<span style="position: absolute; top: 14px; left: 14px; background: #FAF8F4; width: 40px; height: 40px; font-family: 'Shippori Mincho', serif; font-size: 20px; display: flex; align-items: center; justify-content: center">{{c.kanji}}</span>
+</div>
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 22px; letter-spacing: 0.12em">{{c.name}}</span>
+<span style="font-size: 13px; color: #6B6358; margin-top: 2px">{{c.sub}} <span class="ar">→</span></span>
+</a>
+</div>
+</div>
+</section>
+<!-- ESCOLHAS DA CASA -->
+<section style="max-width: 1360px; margin: 0 auto; padding: clamp(56px, 6vw, 88px) clamp(24px, 6vw, 96px); display: flex; flex-wrap: wrap; gap: 48px">
+<div class="rv" style="flex: 1 1 240px; max-width: 300px; display: flex; flex-direction: column; justify-content: center">
+<div style="display: flex; align-items: center; gap: 16px; font-size: 11px; letter-spacing: 0.3em; color: #6B6358; margin-bottom: 20px"><span>DESTAQUES</span><span style="width: 56px; height: 1px; background: #B9AE9E"></span></div>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(40px, 4vw, 58px); line-height: 1.02; margin: 0 0 20px">A seleção<br/>Shin.</h2>
+<p style="color: #5F574C; margin: 0 0 28px">Uma curadoria do que há de melhor no Japão, reunida na Japan House.</p>
+<a class="ul" href="#" style="align-self: flex-start; padding-bottom: 4px; font-size: 12px; letter-spacing: 0.2em">VER TODOS OS PRODUTOS <span class="ar">→</span></a>
+<div style="display: flex; align-items: center; gap: 16px; margin-top: 36px">
+<button @click="prevPage" aria-label="Produtos anteriores" class="bo" style="width: 48px; height: 48px; border: 1px solid #24201B; background-color: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="1.2" viewbox="0 0 24 24" width="18"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+<button @click="nextPage" aria-label="Próximos produtos" class="bo" style="width: 48px; height: 48px; border: 1px solid #24201B; background-color: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="1.2" viewbox="0 0 24 24" width="18"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 70px">
+<span aria-live="polite" style="font-family: 'Cormorant Garamond', serif; font-size: 18px; letter-spacing: 0.1em">{{pageLabel}}</span>
+<span style="display: block; height: 1px; background: #D6CCBC; position: relative"><span :style="`position: absolute; left: 0; top: 0; height: 1px; width: ${pageBar}; background: #24201B; transition: width .6s cubic-bezier(.2,.7,.2,1)`" class="t"></span></span>
+</div>
+</div>
+</div>
+<div @touchend="swipeEnd" @touchstart="swipeStart" style="flex: 3 1 680px; min-width: 0; touch-action: pan-y">
+<div style="display: contents" v-for="pg in pages">
+<div style="display: flex; flex-wrap: wrap; gap: 24px" v-if="pg.on">
+<article :style="`flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; animation-duration: .8s; animation-delay: ${p.delay}`" class="in" v-for="p in pg.items">
+<a :style="`position: relative; aspect-ratio: 2 / 3; overflow: hidden; background: ${p.tone}; display: flex; align-items: flex-end; padding: 16px; box-sizing: border-box; margin-bottom: 18px`" class="zoom" href="#">
+<img :alt="p.name" :src="p.img" :style="`filter: ${p.imgFilter}; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%`" v-if="p.img"/>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; background: #EFE9DF; border-top: 1px solid #D6CCBC; padding: 12px 14px; display: flex; justify-content: center; align-items: center; font-size: 11px; letter-spacing: 0.2em; color: #24201B" v-if="p.sold"><span>ESGOTADO</span></div>
+<span style="font-size: 10px; letter-spacing: 0.18em; color: #6B6358" v-if="p.noImg">FOTO · {{p.photo}}</span>
+<span :style="`position: absolute; top: 14px; left: 14px; background: #FAF8F4; color: ${p.tagFg}; font-size: 10px; letter-spacing: 0.18em; padding: 6px 10px`" v-if="p.tag">{{p.tag}}</span>
+</a>
+<a class="lk" href="#" style="font-family: 'Cormorant Garamond', serif; font-size: 21px; letter-spacing: 0.04em; line-height: 1.25; color: #24201B">{{p.name}}</a>
+<span style="font-size: 12px; color: #6B6358; margin: 4px 0 14px">{{p.meta}}</span>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; gap: 12px">
+<div style="display: flex; flex-direction: column; line-height: 1.35"><span :style="`font-size: 17px; color: ${p.priceFg}`">{{p.price}}</span><span style="font-size: 12px; color: #6B6358">{{p.inst}}</span></div>
+<button :aria-label="p.addLabel" :style="`width: 46px; height: 46px; border: 1px solid #24201B; background-color: ${p.btnBg}; color: ${p.btnFg}; cursor: pointer; display: flex; align-items: center; justify-content: center`" @click="p.add" class="bo" v-if="p.avail"><svg aria-hidden="true" class="in" fill="none" height="17" stroke="currentColor" stroke-width="1.6" style="animation-duration: .35s" v-if="p.justAdded" viewbox="0 0 24 24" width="17"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><svg aria-hidden="true" fill="none" height="17" stroke="currentColor" stroke-width="1.3" v-if="p.notAdded" viewbox="0 0 24 24" width="17"><path d="M5 8h14l-1 13H6L5 8z"></path><path d="M12 11v6M9 14h6"></path></svg></button>
+<button class="bo" style="height: 46px; padding: 0 16px; border: 1px solid #24201B; background-color: transparent; cursor: pointer; font-size: 11px; letter-spacing: 0.16em" v-if="p.sold">AVISE-ME</button>
+</div>
+</article>
+</div>
+</div>
+</div>
+</section>
+<!-- FUROSHIKI -->
+<section style="background: #EFE9DF">
+<div style="display: flex; flex-wrap: wrap; align-items: stretch">
+<div class="zoom fu-img" style="flex: 0 0 auto; position: relative; overflow: hidden; background: #1F2A44"><img alt="Furoshiki Nó corda azul-marinho com caixa de bentô de madeira" src="assets/furo-nocorda.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
+<div class="rv" style="flex: 1 1 380px; padding: 40px max(clamp(24px, 6vw, 96px), calc((100% - 1360px) / 2 + clamp(24px, 6vw, 96px))) 40px clamp(40px, 6vw, 96px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center">
+<div style="display: flex; align-items: center; gap: 16px; font-size: 11px; letter-spacing: 0.3em; color: #6B6358; margin-bottom: 20px"><span>SHIN &amp; FUROSHIKI STORE</span><span style="width: 56px; height: 1px; background: #B9AE9E"></span></div>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(46px, 4.6vw, 68px); line-height: 1; margin: 0 0 14px">Furoshiki</h2>
+<div style="font-family: 'Shippori Mincho', serif; font-size: clamp(28px, 2.6vw, 38px); line-height: 1; margin: 0 0 24px">風呂敷</div>
+<p style="color: #5F574C; font-size: 17px; line-height: 1.8; max-width: 420px; margin: 0 0 32px">A tradicional técnica japonesa de embrulho em tecido. Estampas de artistas e ateliês do Japão, em três tamanhos.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="bp" href="https://www.shinstore.com.br/furoshikis/furoshiki" style="background-color: #24201B; color: #FAF8F4; padding: 16px 32px; font-size: 12px; letter-spacing: 0.2em">VER FUROSHIKIS <span class="ar">→</span></a>
+<a class="bo" href="#" style="border: 1px solid #24201B; padding: 15px 32px; font-size: 12px; letter-spacing: 0.2em">APRENDA A AMARRAR</a>
+</div>
+</div>
+</div>
+<div style="border-top: 1px solid #D6CCBC">
+<div style="max-width: 1360px; margin: 0 auto; padding: 24px clamp(24px, 6vw, 96px) 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 8px">
+<span style="font-size: 11px; letter-spacing: 0.24em">GUIA DE TAMANHOS</span>
+<span style="font-size: 12px; color: #6B6358">Medidas aproximadas. A medida exata de cada estampa está na página do produto.</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 0 40px">
+<a :href="z.href" class="lk gr" style="flex: 1 1 260px; display: flex; align-items: flex-start; gap: 18px; padding: 22px 0 6px; border-top: 1px solid #24201B; margin-top: 14px; color: #24201B" v-for="z in sizes">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 30px; line-height: 1">{{z.n}}</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; letter-spacing: 0.2em">{{z.label}} <span style="letter-spacing: 0; color: #6B6358; font-size: 13px; margin-left: 6px">{{z.cm}}</span></span>
+<span style="font-size: 14px; color: #5F574C">{{z.use}}</span>
+</span>
+<span aria-hidden="true" class="ar" style="padding-top: 2px">→</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- A LOJA -->
+<section id="loja" style="position: relative; max-width: 1360px; margin: 0 auto; padding: clamp(56px, 6vw, 88px) clamp(24px, 6vw, 96px); display: flex; flex-wrap: wrap; gap: clamp(40px, 5vw, 72px); align-items: center">
+<div class="rv" style="flex: 1 1 380px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 16px; font-size: 11px; letter-spacing: 0.3em; color: #6B6358; margin-bottom: 20px"><span>店 · VISITE-NOS</span><span style="width: 56px; height: 1px; background: #B9AE9E"></span></div>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(34px, 3.4vw, 50px); line-height: 1.08; letter-spacing: 0.02em; margin: 0 0 20px">DENTRO DA<br/>JAPAN HOUSE<br/>SÃO PAULO</h2>
+<p style="color: #5F574C; line-height: 1.85; margin: 0 0 28px; max-width: 420px">Ao lado das exposições, sinta as peças de perto e retire seu pedido online sem custo.</p>
+<dl style="margin: 0 0 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 32px; font-size: 14px">
+<div><dt style="font-size: 10px; letter-spacing: 0.24em; color: #6B6358; margin-bottom: 4px">ENDEREÇO</dt><dd style="margin: 0">Av. Paulista, 52<br/>São Paulo, SP</dd></div>
+<div><dt style="font-size: 10px; letter-spacing: 0.24em; color: #6B6358; margin-bottom: 4px">HORÁRIO</dt><dd style="margin: 0">Terça a domingo<br/>10h às 18h</dd></div>
+<div><dt style="font-size: 10px; letter-spacing: 0.24em; color: #6B6358; margin-bottom: 4px">WHATSAPP</dt><dd style="margin: 0">(11) 94779-4177</dd></div>
+<div><dt style="font-size: 10px; letter-spacing: 0.24em; color: #6B6358; margin-bottom: 4px">E-MAIL</dt><dd style="margin: 0">contato@shinstore.com.br</dd></div>
+</dl>
+<a class="ul" href="https://maps.google.com/?q=Avenida+Paulista+52+Sao+Paulo" style="padding-bottom: 4px; font-size: 12px; letter-spacing: 0.2em">COMO CHEGAR <span class="ar">→</span></a>
+</div>
+<div class="zoom rv" style="flex: 1.3 1 520px; min-width: 0; aspect-ratio: 3 / 2; position: relative; overflow: hidden; background: #E3DACB"><img alt="Interior da loja Shin na Japan House São Paulo, com prateleiras de madeira, cerâmicas e livros" src="assets/loja.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
+</section>
+<!-- NEWSLETTER -->
+<section style="display: flex; flex-wrap: wrap; align-items: center; background: #F3EEE6">
+<div class="zoom" style="flex: 0 1 40%; min-width: 300px; aspect-ratio: 1 / 1; position: relative; overflow: hidden; background: #3A332B"><img alt="Garrafa de whisky Hibiki com copo e petisco sobre bandeja de madeira" src="assets/cat-bebidas.jpg" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"/></div>
+<div class="rv" style="flex: 1 1 520px; padding: clamp(56px, 6vw, 88px) max(clamp(24px, 6vw, 96px), calc((100% - 1360px) / 2 + clamp(24px, 6vw, 96px))) clamp(56px, 6vw, 88px) clamp(40px, 6vw, 96px); box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 16px; font-size: 11px; letter-spacing: 0.3em; color: #6B6358; margin-bottom: 20px"><span>便り · NOVIDADES</span><span style="width: 56px; height: 1px; background: #B9AE9E"></span></div>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(36px, 3.8vw, 56px); line-height: 1.06; letter-spacing: 0.02em; margin: 0 0 22px">EXPOSIÇÕES, EVENTOS<br/>E CHEGADAS DO JAPÃO</h2>
+<p style="color: #5F574C; font-size: 17px; margin: 0 0 28px; max-width: 480px">Receba primeiro as novidades da Shin e da Japan House, sem excesso.</p>
+<template v-if="notSubscribed">
+<form @submit="subscribe" novalidate="" style="display: flex; flex-wrap: wrap; gap: 10px; max-width: 600px">
+<label for="nl2" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Seu e-mail</label>
+<input :aria-invalid="nlInvalid" :class="nlShake" :style="`flex: 1 1 260px; min-width: 0; height: 52px; padding: 0 18px; border: 1px solid ${nlBorder}; transition: border-color .3s; background: #FAF8F4; color: #24201B; font: inherit; font-size: 14px; box-sizing: border-box`" @input="clearNlError" aria-describedby="nl2-msg" id="nl2" placeholder="Seu e-mail" required="" type="email"/>
+<button class="bp" style="height: 52px; min-width: 160px; padding: 0 30px; border: 0; background-color: #24201B; color: #FAF8F4; font-size: 12px; letter-spacing: 0.2em; cursor: pointer" type="submit">{{nlBtn}}</button>
+</form>
+<p id="nl2-msg" role="alert" style="margin: 10px 0 0; min-height: 20px; font-size: 13px; color: #8C2A20">{{nlError}}</p>
+</template>
+<p class="in" role="status" style="font-family: 'Cormorant Garamond', serif; font-size: 26px; margin: 0" v-if="subscribed">ありがとう · Obrigado! Você receberá nossas novidades.</p>
+</div>
+</section>
+<!-- FOOTER -->
+<footer style="background: #EAE3D8; color: #24201B">
+<div style="max-width: 1360px; margin: 0 auto; padding: 64px clamp(24px, 6vw, 96px) 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; padding-bottom: 44px; border-bottom: 1px solid #D6CCBC">
+<div style="flex: 1 1 260px; max-width: 320px">
+<img alt="Shin" src="assets/logo-shin.png" style="height: 48px; width: auto; display: block; margin-bottom: 24px"/>
+<p style="color: #5F574C; font-size: 13px; line-height: 1.75; margin: 0">Uma ponte entre o Brasil e as regiões do Japão, pelos cinco sentidos.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 64px; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 10px; letter-spacing: 0.24em; color: #5F574C; margin-bottom: 6px">LOJA</span><a class="ul" href="#" style="align-self: flex-start">Bebidas</a><a class="ul" href="#" style="align-self: flex-start">Casa</a><a class="ul" href="#" style="align-self: flex-start">Furoshiki</a><a class="ul" href="#" style="align-self: flex-start">Vestuário</a><a class="ul" href="#" style="align-self: flex-start">Papelaria</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 10px; letter-spacing: 0.24em; color: #5F574C; margin-bottom: 6px">AJUDA</span><a class="ul" href="#" style="align-self: flex-start">Fretes e prazos</a><a class="ul" href="#" style="align-self: flex-start">Trocas e devoluções</a><a class="ul" href="#" style="align-self: flex-start">Perguntas frequentes</a><a class="ul" href="#" style="align-self: flex-start">Fale conosco</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 10px; letter-spacing: 0.24em; color: #5F574C; margin-bottom: 6px">SHIN</span><a class="ul" href="#" style="align-self: flex-start">Quem somos</a><a class="ul" href="#" style="align-self: flex-start">Depoimentos</a><a class="ul" href="#" style="align-self: flex-start">Política de privacidade</a></div>
+</div>
+<div style="display: flex; gap: 4px">
+<a aria-label="Instagram" class="bo" href="https://www.instagram.com/shinstore.oficial" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="1.3" viewbox="0 0 24 24" width="18"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6"></circle></svg></a>
+<a aria-label="Facebook" class="bo" href="https://www.facebook.com/shinfuroshiki" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="1.3" viewbox="0 0 24 24" width="18"><path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v7h4v-7h3l1-4h-4V8z"></path></svg></a>
+<a aria-label="WhatsApp" class="bo" href="https://wa.me/5511947794177" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="1.3" viewbox="0 0 24 24" width="18"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1z"></path></svg></a>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 26px; font-size: 12px; color: #5F574C"><span>© Shin Store · Av. Paulista, 52 · São Paulo, SP</span><span>Pix · cartões em até 5x · Pagamento 100% seguro</span></div>
+</div>
+</footer>
+<div role="status" style="position: fixed; left: 50%; bottom: 28px; z-index: 55; transform: translate(-50%, 0); animation: toast .45s cubic-bezier(.2,.7,.2,1) both; background: #24201B; color: #FAF8F4; display: flex; align-items: center; gap: 20px; padding: 14px 14px 14px 22px; box-shadow: 0 18px 40px rgba(36,32,27,.22); max-width: calc(100% - 32px); box-sizing: border-box" v-if="toastOn">
+<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24" width="16"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+<span style="font-size: 14px">{{toastText}}</span>
+<button @click="openCart" class="hb" style="border: 0; background-color: #FAF8F4; color: #24201B; padding: 10px 16px; font-size: 11px; letter-spacing: 0.18em; cursor: pointer">VER SACOLA</button>
+</div>
+<button :style="`position: fixed; right: 24px; bottom: 24px; z-index: 45; width: 48px; height: 48px; border: 1px solid #24201B; background-color: #FAF8F4; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: ${topOpacity}; pointer-events: ${topEvents}; transform: ${topY}; transition: opacity .4s, transform .4s cubic-bezier(.2,.7,.2,1), background-color .3s, color .3s`" @click="toTop" aria-label="Voltar ao topo" class="bo"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="1.3" viewbox="0 0 24 24" width="18"><path d="M12 19V5M6 11l6-6 6 6"></path></svg></button>
+<!-- OVERLAY + GAVETAS -->
+<div :style="`position: fixed; inset: 0; z-index: 60; background: rgba(36,32,27,.28); opacity: ${ovOpacity}; pointer-events: ${ovEvents}`" @click="closeAll" class="t"></div>
+<aside :style="`position: fixed; top: 0; right: 0; bottom: 0; z-index: 70; width: min(420px, 100%); background: #FAF8F4; transform: ${cartX}; display: flex; flex-direction: column; box-shadow: -20px 0 60px rgba(36,32,27,.1)`" aria-label="Sacola" class="t">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 24px 28px; border-bottom: 1px solid #E6DFD3">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 26px; letter-spacing: 0.08em">Sacola ({{cartCount}})</span>
+<button @click="closeAll" aria-label="Fechar sacola" style="width: 44px; height: 44px; border: 0; background: none; cursor: pointer; font-size: 22px">×</button>
+</div>
+<div style="flex: 1; overflow-y: auto; padding: 8px 28px">
+<p style="color: #6B6358; padding: 32px 0" v-if="cartEmpty">Sua sacola está vazia.</p>
+<div class="in" style="animation-duration: .5s; display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid #EDE7DD" v-for="ci in cartItems">
+<div :style="`width: 76px; height: 96px; flex: 0 0 auto; background: ${ci.tone}`"></div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Cormorant Garamond', serif; font-size: 19px; line-height: 1.2">{{ci.name}}</span><span style="display: flex; align-items: center; gap: 10px; margin-top: 6px"><button @click="ci.dec" aria-label="Diminuir quantidade" class="qb">−</button><span aria-live="polite" style="min-width: 16px; text-align: center; font-size: 14px">{{ci.qty}}</span><button @click="ci.inc" aria-label="Aumentar quantidade" class="qb">+</button></span><span style="display: flex; justify-content: space-between; align-items: baseline; margin-top: auto"><span style="font-size: 15px">{{ci.price}}</span><button @click="ci.remove" class="ul" style="border: 0; background-color: transparent; padding: 0 0 2px; font-size: 12px; color: #6B6358; cursor: pointer">Remover</button></span></div>
+</div>
+</div>
+<div style="padding: 24px 28px 28px; border-top: 1px solid #E6DFD3; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; font-size: 15px"><span>Subtotal</span><span>{{subtotal}}</span></div>
+<div style="font-size: 12px; color: #6B6358">Retirada gratuita na Japan House ou envio no mesmo dia para pedidos até 14h.</div>
+<a class="bp" href="#" style="background-color: #24201B; color: #FAF8F4; text-align: center; padding: 17px; font-size: 12px; letter-spacing: 0.2em">FINALIZAR COMPRA <span class="ar">→</span></a>
+<button @click="closeAll" class="ul" style="align-self: center; border: 0; background-color: transparent; font-size: 12px; letter-spacing: 0.16em; cursor: pointer; padding: 6px 0 3px">CONTINUAR COMPRANDO</button>
+</div>
+</aside>
+<aside :style="`position: fixed; top: 0; left: 0; bottom: 0; z-index: 70; width: min(360px, 88%); background: #FAF8F4; transform: ${mobX}; padding: 24px 28px; box-sizing: border-box; overflow-y: auto`" aria-label="Menu" class="t">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px"><img alt="Shin" src="assets/logo-shin.png" style="height: 32px; width: auto; display: block"/><button @click="closeAll" aria-label="Fechar menu" style="width: 44px; height: 44px; border: 0; background: none; cursor: pointer; font-size: 22px">×</button></div>
+<div style="border-bottom: 1px solid #E6DFD3" v-for="n in navs">
+<button :aria-expanded="n.mobOpen" @click="n.toggleMob" style="width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border: 0; background: none; cursor: pointer; font-size: 13px; letter-spacing: 0.18em"><span><span style="font-family: 'Shippori Mincho', serif; margin-right: 12px">{{n.kanji}}</span>{{n.label}}</span><span :style="`transform: ${n.chev}`" class="t">+</span></button>
+<div class="in" style="animation-duration: .4s; padding: 0 0 14px 32px; display: flex; flex-direction: column; gap: 10px" v-if="n.mobOpen"><a class="lk" href="#" style="font-size: 15px; color: #4A433A" v-for="s in n.subs">{{s.l}}</a></div>
+</div>
+<a @click="closeAll" href="#loja" style="display: block; padding: 16px 0; font-size: 13px; letter-spacing: 0.18em">A LOJA</a>
+</aside>
+</div>
+
+</div>
+<style>[v-cloak]{opacity:0}</style>
+<script src="petite-vue.js"></script>
+<script>
+class DCLogic { constructor(p){ this.props = p || {}; this.state = {}; }
+  setState(u){ Object.assign(this.state, typeof u === 'function' ? u(this.state) : u); window.__rerender && window.__rerender(); }
+  forceUpdate(){ window.__rerender && window.__rerender(); } }
+
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { scrolled: false, hidden: false, progress: 0, y: 0, menu: null, mob: false, mobOpen: null, search: false, cartOpen: false, cart: [], bump: false, size: 1, sub: false, added: null, toast: null, nlErr: '', nlBusy: false, nlShake: false };
+    this.lastY = 0;
+    this.onScroll = () => {
+      if (this.raf) return;
+      this.raf = requestAnimationFrame(() => {
+        this.raf = null;
+        const y = window.scrollY || 0; const d = document.documentElement;
+        const max = Math.max(1, d.scrollHeight - window.innerHeight);
+        const down = y > this.lastY + 4, up = y < this.lastY - 4;
+        let hidden = this.state.hidden;
+        if (down && y > 500 && !this.state.menu && !this.state.search) hidden = true;
+        if (up || y < 120) hidden = false;
+        this.lastY = y;
+        this.setState({ scrolled: y > 40, hidden, progress: Math.min(100, y / max * 100), y });
+      });
+    };
+  }
+  componentDidMount() { window.addEventListener('scroll', this.onScroll, { passive: true }); }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScroll); clearTimeout(this.ht); clearTimeout(this.ct); clearTimeout(this.tt); clearTimeout(this.at); }
+  brl(n) { return 'R$ ' + n.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  renderVals() {
+    const S = this.state;
+    const FURO = 'assets/furoshiki-parede.jpg';
+    const seal = this.props.seal ?? '#A8352A';
+    const navDefs = [
+      { k: 'bebidas', label: 'BEBIDAS', title: 'Bebidas', kanji: '酒', feature: 'WHISKIES E SAKÊS', img: 'assets/cat-bebidas2.jpg', pos: '50% 50%', ratio: '4 / 3', subs: [{ l: 'Sake Junmai', d: '' }, { l: 'Sake Ginjo', d: '' }, { l: 'Sake Daiginjo', d: '' }, { l: 'Whisky', d: '' }, { l: 'Shochu', d: '' }, { l: 'Gin', d: '' }, { l: 'Licor', d: '' }, { l: 'Champagne', d: '' }] },
+      { k: 'casa', label: 'CASA', title: 'Casa', kanji: '器', feature: 'CERÂMICA ARTESANAL', img: 'assets/cat-casa2.jpg', pos: '50% 50%', ratio: '1 / 1', subs: [{ l: 'Cerâmicas', d: '' }, { l: 'Cozinha', d: '' }, { l: 'Decorações', d: '' }, { l: 'Gravuras e pinturas', d: '' }] },
+      { k: 'furoshiki', label: 'FUROSHIKI', title: 'Furoshiki', kanji: '布', feature: 'COMO AMARRAR', img: 'assets/furo-nocorda.jpg', pos: '50% 50%', ratio: '1 / 1', subs: [{ l: 'Pequeno', d: '45–50 cm' }, { l: 'Médio', d: '68–70 cm' }, { l: 'Grande', d: '90–105 cm' }, { l: 'Acessórios', d: '' }] },
+      { k: 'vestuario', label: 'VESTUÁRIO', title: 'Vestuário', kanji: '衣', feature: 'NOVA COLEÇÃO', img: 'assets/cat-vestuario.jpg', pos: '50% 50%', ratio: '4 / 5', subs: [{ l: 'Camisetas', d: '' }, { l: 'Calças', d: '' }, { l: 'Vestidos', d: '' }, { l: 'Saias', d: '' }, { l: 'Acessórios', d: '' }] },
+      { k: 'papelaria', label: 'PAPELARIA', title: 'Papelaria', kanji: '紙', feature: 'CANETAS PILOT', img: 'assets/cat-papelaria.jpg', pos: '50% 50%', ratio: '1136 / 1408', subs: [{ l: 'Livros', d: '' }, { l: 'Canetas', d: '' }, { l: 'Tintas', d: '' }] }
+    ];
+    const navs = navDefs.map((n) => ({ ...n, active: S.menu === n.k, expanded: S.menu === n.k ? 'true' : 'false', mobOpen: S.mobOpen === n.k, chev: S.mobOpen === n.k ? 'rotate(45deg)' : 'none',
+      open: () => this.setState({ menu: n.k, search: false }), hover: () => { clearTimeout(this.ct); clearTimeout(this.ht); this.ht = setTimeout(() => this.setState({ menu: n.k, search: false }), S.menu ? 0 : 140); }, toggle: () => this.setState({ menu: S.menu === n.k ? null : n.k, search: false }),
+      toggleMob: () => this.setState({ mobOpen: S.mobOpen === n.k ? null : n.k }) }));
+    const P = [
+      { id: 'dassai', name: 'Dassai 23 Junmai Daiginjo', meta: 'Sake  ·  720 ml  ·  Yamaguchi', v: 1110, inst: '5x de R$ 222,00 sem juros', tone: '#FFFFFF', img: 'assets/p-dassai.jpg', photo: 'GARRAFA EM FUNDO CLARO', tag: 'MAIS VENDIDO' },
+      { id: 'hibiki', name: 'Kit Suntory Hibiki Japanese Harmony', meta: 'Whisky  ·  700 ml  ·  com copo', v: 1050, inst: '5x de R$ 210,00 sem juros', tone: '#FFFFFF', img: 'assets/p-hibiki.jpg', photo: 'GARRAFA + COPO', tag: '' },
+      { id: 'shatsu', name: 'Camisa Shatsu', meta: 'Vestuário  ·  Furoshiki', v: 490, inst: '4x de R$ 122,50 sem juros', tone: '#FFFFFF', img: 'assets/p-shatsu.jpg', photo: 'PEÇA DOBRADA', tag: '' },
+      { id: 'kanagawa', name: 'Copo A Grande Onda de Kanagawa', meta: 'Casa  ·  Copo para whisky premium', v: 130, inst: '', tone: '#FFFFFF', img: 'assets/kanagawa-v.jpg', photo: 'COPO EM FUNDO BRANCO', tag: 'PROMOÇÃO' },
+      { id: 'ovpreta', name: 'Camiseta Oversized Preta', meta: 'Vestuário  ·  Furoshiki', v: 390, inst: '3x de R$ 130,00 sem juros', tone: '#FFFFFF', img: 'assets/ovpreta-v.jpg', photo: 'PEÇA EM FUNDO BRANCO', tag: '' },
+      { id: 'mari', name: 'Mari Hirata Sensei', meta: 'Livro  ·  Haydée Belda', v: 145, inst: '', tone: '#FFFFFF', img: 'assets/mari-v.jpg', photo: 'CAPA DO LIVRO', tag: '' },
+      { id: 'ovbranca', name: 'Camiseta Oversized Branca', meta: 'Vestuário  ·  Furoshiki', v: 280, inst: '2x de R$ 140,00 sem juros', tone: '#FFFFFF', img: 'assets/ovbranca-v.jpg', photo: 'PEÇA EM FUNDO BRANCO', tag: '' },
+      { id: 'chita', name: 'Kit Suntory The Chita', meta: 'Whisky  ·  com copo', v: 0, inst: '', tone: '#FFFFFF', img: 'assets/chita-v.jpg', photo: 'GARRAFA + COPO', tag: '', sold: true },
+      { id: 'iroshizuku', name: 'Tinta Iroshizuku INK-50', meta: 'Papelaria  ·  PILOT', v: 0, inst: '', tone: '#FFFFFF', img: 'assets/iroshizuku-v.jpg', photo: 'FRASCO DE TINTA', tag: '', sold: true }
+    ];
+    const add = (p) => {
+      const cart = S.cart.slice(); const f = cart.find((c) => c.id === p.id);
+      if (f) f.qty += 1; else cart.push({ id: p.id, name: p.name, v: p.v, tone: p.tone, qty: 1 });
+      this.setState({ cart, bump: true, menu: null, search: false, added: p.id, toast: p.name });
+      clearTimeout(this.bt); this.bt = setTimeout(() => this.setState({ bump: false }), 500);
+      clearTimeout(this.at); this.at = setTimeout(() => this.setState({ added: null }), 1600);
+      clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: null }), 3800);
+    };
+    const products = P.map((p, i) => ({ ...p, justAdded: S.added === p.id, notAdded: S.added !== p.id, btnBg: S.added === p.id ? '#24201B' : 'transparent', btnFg: S.added === p.id ? '#FAF8F4' : '#24201B', img: p.img || '', noImg: !p.img, avail: !p.sold, sold: !!p.sold, delay: (i % 3) * 0.12 + 's', tag: p.sold ? '' : p.tag, imgFilter: p.sold ? 'opacity(.45) saturate(.6)' : 'none', nameFg: p.sold ? '#8A8174' : '#24201B', tagFg: p.sold ? '#6B6358' : (p.tag === 'PROMOÇÃO' ? seal : '#24201B'), priceFg: p.sold ? '#6B6358' : '#24201B', inst: p.sold ? 'Avise-me quando chegar' : p.inst, price: p.sold ? 'Esgotado' : this.brl(p.v), addLabel: 'Adicionar ' + p.name + ' à sacola', add: () => add(p) }));
+    const sizes = [
+      { n: '01', label: 'PEQUENO', cm: '45 a 50 cm', use: 'Presentes pequenos, bentô e uso como lenço', href: 'https://www.shinstore.com.br/furoshikis/furoshiki/pequeno-45-50-cm' },
+      { n: '02', label: 'MÉDIO', cm: '68 a 70 cm', use: 'Garrafas, livros e bolsa de mão', href: 'https://www.shinstore.com.br/furoshikis/furoshiki/medio-68-70-cm' },
+      { n: '03', label: 'GRANDE', cm: '90 a 105 cm', use: 'Bolsa grande, sacola e decoração', href: 'https://www.shinstore.com.br/furoshikis/furoshiki/grande-90-105-cm' }
+    ];
+    const cats = [
+      { kanji: '酒', name: 'BEBIDAS', sub: 'Sakês, whiskies e destilados', tone: '#3A332B', img: 'assets/cat-bebidas2.jpg', pos: '64% 50%' },
+      { kanji: '器', name: 'CASA', sub: 'Cerâmicas e decoração', tone: '#D9D6D0', img: 'assets/cat-casa2.jpg', pos: '30% 50%' },
+      { kanji: '布', name: 'FUROSHIKI', sub: 'Três tamanhos e acessórios', tone: '#EAE3D8', img: FURO, pos: '18% 50%' },
+      { kanji: '衣', name: 'VESTUÁRIO', sub: 'Camisas, vestidos e saias', tone: '#8E8C8A', img: 'assets/cat-vestuario.jpg', pos: '50% 30%' },
+      { kanji: '紙', name: 'PAPELARIA', sub: 'Livros, canetas e tintas', tone: '#4A3426', img: 'assets/cat-papelaria.jpg', pos: '55% 50%' }
+    ];
+    const count = S.cart.reduce((a, c) => a + c.qty, 0);
+    const total = S.cart.reduce((a, c) => a + c.qty * c.v, 0);
+    const anyDrawer = S.cartOpen || S.mob;
+    const solid = S.scrolled || S.menu || S.search;
+    return {
+      seal, navs, cats, products, sizes,
+      pages: [0, 1, 2].map((i) => ({ on: (S.page || 0) === i, items: products.slice(i * 3, i * 3 + 3) })),
+      pageLabel: '0' + ((S.page || 0) + 1) + ' / 03', pageBar: (((S.page || 0) + 1) / 3 * 100) + '%',
+      prevPage: () => this.setState({ page: ((S.page || 0) + 2) % 3 }), nextPage: () => this.setState({ page: ((S.page || 0) + 1) % 3 }),
+      videoRef: (el) => { if (el && !el.dataset.ok) { el.dataset.ok = '1'; el.muted = true; const pr = el.play(); if (pr && pr.catch) pr.catch(() => {}); } },
+      hdrPad: S.scrolled ? '10px' : '22px',
+      logoFilter: solid ? 'none' : 'brightness(0) invert(1)', logoH: S.scrolled ? '34px' : '42px',
+      hdrBg: solid ? 'rgba(250,248,244,.97)' : 'transparent', hdrFg: solid ? '#24201B' : '#FAF8F4', hdrLine: solid ? '#E6DFD3' : 'rgba(250,248,244,.22)', hdrSub: solid ? '#6B6358' : '#EFE9DF',
+      closeMenu: () => this.setState({ menu: null }),
+      enterHeader: () => clearTimeout(this.ct),
+      leaveHeader: () => { clearTimeout(this.ht); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ menu: null }), 220); },
+      hdrY: S.hidden ? 'translateY(-100%)' : 'translateY(0)', progress: (S.progress || 0) + '%',
+      topOpacity: S.y > 1200 ? 1 : 0, topEvents: S.y > 1200 ? 'auto' : 'none', topY: S.y > 1200 ? 'translateY(0)' : 'translateY(12px)',
+      toTop: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
+      toastOn: !!S.toast, toastText: S.toast ? S.toast + ' foi adicionado à sacola' : '',
+      swipeStart: (e) => { this.sx = e.touches[0].clientX; },
+      swipeEnd: (e) => { const dx = e.changedTouches[0].clientX - (this.sx || 0); if (Math.abs(dx) > 50) this.setState({ page: ((S.page || 0) + (dx < 0 ? 1 : 2)) % 3 }); },
+      searchOpen: S.search ? true : false, toggleSearch: () => this.setState({ search: !S.search, menu: null }),
+      sizeCta: 'VER FUROSHIKI ' + ['PEQUENO', 'MÉDIO', 'GRANDE'][S.size],
+      cartCount: count, cartLabel: 'Sacola (' + count + ' itens)', bumpCls: S.bump ? 'bump' : '',
+      cartItems: S.cart.map((c) => ({ ...c, price: this.brl(c.v * c.qty),
+        inc: () => this.setState({ cart: S.cart.map((x) => x.id === c.id ? { ...x, qty: x.qty + 1 } : x), bump: true }),
+        dec: () => this.setState({ cart: S.cart.map((x) => x.id === c.id ? { ...x, qty: x.qty - 1 } : x).filter((x) => x.qty > 0) }),
+        remove: () => this.setState({ cart: S.cart.filter((x) => x.id !== c.id) }) })), cartEmpty: S.cart.length === 0, subtotal: this.brl(total),
+      openCart: () => this.setState({ cartOpen: true, menu: null, search: false, toast: null }),
+      openMobile: () => this.setState({ mob: true }),
+      closeAll: () => this.setState({ cartOpen: false, mob: false }),
+      cartX: S.cartOpen ? 'translateX(0)' : 'translateX(105%)', mobX: S.mob ? 'translateX(0)' : 'translateX(-105%)',
+      ovOpacity: anyDrawer ? 1 : 0, ovEvents: anyDrawer ? 'auto' : 'none',
+      notSubscribed: !S.sub, subscribed: S.sub,
+      nlError: S.nlErr, nlInvalid: S.nlErr ? 'true' : 'false', nlBorder: S.nlErr ? '#8C2A20' : '#B9AE9E', nlShake: S.nlShake ? 'shake' : '',
+      nlBtn: S.nlBusy ? 'ENVIANDO…' : 'INSCREVER →',
+      clearNlError: () => { if (S.nlErr) this.setState({ nlErr: '' }); },
+      subscribe: (e) => {
+        e.preventDefault(); if (S.nlBusy) return;
+        const v = (e.currentTarget.querySelector('input') || {}).value || '';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())) { this.setState({ nlErr: 'Digite um e-mail válido, como nome@email.com', nlShake: true }); setTimeout(() => this.setState({ nlShake: false }), 700); return; }
+        this.setState({ nlBusy: true, nlErr: '' }); setTimeout(() => this.setState({ nlBusy: false, sub: true }), 900);
+      }
+    };
+  }
+}
+
+
+(function(){
+  const comp = new Component({});
+  const first = comp.renderVals();
+  const scope = PetiteVue.reactive(first);
+  const sig = {}; for (const k in first) { try { sig[k] = JSON.stringify(first[k]); } catch(e) { sig[k] = null; } }
+  window.__rerender = function(){
+    const v = comp.renderVals();
+    for (const k in v) {
+      const val = v[k];
+      if (typeof val === 'function') { if (!(k in scope)) scope[k] = val; continue; }
+      let s; try { s = JSON.stringify(val); } catch(e) { s = null; }
+      if (s === null || s !== sig[k]) { sig[k] = s; scope[k] = val; }
+    }
+  };
+  PetiteVue.createApp(scope).mount('#app');
+  if (comp.componentDidMount) comp.componentDidMount();
+})();
+</script>
+</body>
+</html>
